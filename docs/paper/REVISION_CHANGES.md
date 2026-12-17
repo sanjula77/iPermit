@@ -437,6 +437,12 @@ Select all old reference entries and replace them with the list below (it is alr
 - [ ] Author names: make the header, the acknowledgement and entry [3] spell the supervisor and co-author names the same way.
 - [ ] Layout: the datasets table (Table 3) must sit in Section V-A next to its caption, not in IV-F. Check each caption is next to its table.
 - [ ] The typo "horizoncampus" (reviewers 1 and 2) and the figure-number reference "Fig. 3" in the old text: search and correct.
+- [ ] **Offline queue storage (reviewer 2).** In Section IV-F ("Offline recording"), add this sentence after the one that describes saving the violation locally:
+
+  > On the phone the queue is stored in SQLite; the browser build used for testing keeps it in localStorage. The queue is not encrypted.
+
+  (Source: `mobile/src/lib/offline-queue.ts` uses `expo-sqlite`; `offline-queue.web.ts` uses `localStorage`.)
+- [ ] **Response to reviewers.** The finished table is in `docs/paper/RESPONSE_TO_REVIEWERS.md`. Submit it with the revised manuscript if CMT allows an extra file.
 
 ---
 

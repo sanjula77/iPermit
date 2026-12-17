@@ -1,0 +1,185 @@
+{
+ "environment": {
+  "cpu_threads": 8,
+  "python": "3.11.17",
+  "onnx_provider": "CPUExecutionProvider",
+  "note": "in-process client: no network time; CPU only"
+ },
+ "face_search": {
+  "10": {
+   "gallery_size": 10,
+   "end_to_end_ms": {
+    "n": 100,
+    "mean": 623.0,
+    "median": 503.7,
+    "p95": 1073.3,
+    "p99": 1194.7,
+    "min": 312.8,
+    "max": 1627.8
+   },
+   "detect_and_embed_ms": {
+    "n": 40,
+    "mean": 454.3,
+    "median": 425.6,
+    "p95": 560.3,
+    "p99": 704.8,
+    "min": 354.8,
+    "max": 704.8
+   },
+   "faiss_search_ms": {
+    "n": 500,
+    "mean": 0.3,
+    "median": 0.0,
+    "p95": 0.0,
+    "p99": 11.5,
+    "min": 0.0,
+    "max": 26.4
+   }
+  },
+  "50": {
+   "gallery_size": 50,
+   "end_to_end_ms": {
+    "n": 100,
+    "mean": 465.0,
+    "median": 407.8,
+    "p95": 908.3,
+    "p99": 1161.7,
+    "min": 320.0,
+    "max": 1165.9
+   },
+   "detect_and_embed_ms": {
+    "n": 40,
+    "mean": 389.6,
+    "median": 380.6,
+    "p95": 452.1,
+    "p99": 551.3,
+    "min": 320.8,
+    "max": 551.3
+   },
+   "faiss_search_ms": {
+    "n": 500,
+    "mean": 0.2,
+    "median": 0.0,
+    "p95": 0.1,
+    "p99": 6.0,
+    "min": 0.0,
+    "max": 12.4
+   },
+   "phone_size_photo": {
+    "pixels": "4032x3024",
+    "jpeg_kb": 608,
+    "end_to_end_ms": {
+     "n": 30,
+     "mean": 532.0,
+     "median": 522.0,
+     "p95": 715.2,
+     "p99": 731.4,
+     "min": 421.8,
+     "max": 731.4
+    }
+   }
+  },
+  "100": {
+   "gallery_size": 100,
+   "end_to_end_ms": {
+    "n": 100,
+    "mean": 566.7,
+    "median": 424.1,
+    "p95": 949.8,
+    "p99": 1088.3,
+    "min": 308.4,
+    "max": 1463.9
+   },
+   "detect_and_embed_ms": {
+    "n": 40,
+    "mean": 392.7,
+    "median": 376.7,
+    "p95": 483.5,
+    "p99": 592.3,
+    "min": 350.9,
+    "max": 592.3
+   },
+   "faiss_search_ms": {
+    "n": 500,
+    "mean": 3.8,
+    "median": 2.3,
+    "p95": 10.0,
+    "p99": 18.0,
+    "min": 0.0,
+    "max": 30.0
+   }
+  }
+ },
+ "faiss_scaling": {
+  "1000": {
+   "n": 100,
+   "mean": 0.1,
+   "median": 0.0,
+   "p95": 0.0,
+   "p99": 0.1,
+   "min": 0.0,
+   "max": 1.0
+  },
+  "10000": {
+   "n": 100,
+   "mean": 2.6,
+   "median": 1.3,
+   "p95": 10.2,
+   "p99": 16.1,
+   "min": 1.2,
+   "max": 18.7
+  },
+  "100000": {
+   "n": 100,
+   "mean": 20.3,
+   "median": 16.6,
+   "p95": 36.0,
+   "p99": 42.9,
+   "min": 11.8,
+   "max": 55.7
+  },
+  "1000000": {
+   "n": 100,
+   "mean": 124.9,
+   "median": 121.1,
+   "p95": 143.6,
+   "p99": 152.3,
+   "min": 117.5,
+   "max": 152.8
+  }
+ },
+ "offline_sync": {
+  "new_violation_ms": {
+   "n": 150,
+   "mean": 42.1,
+   "median": 44.4,
+   "p95": 52.1,
+   "p99": 54.7,
+   "min": 24.0,
+   "max": 80.6
+  },
+  "replayed_violation_ms": {
+   "n": 150,
+   "mean": 10.4,
+   "median": 11.0,
+   "p95": 12.4,
+   "p99": 13.5,
+   "min": 3.8,
+   "max": 13.9
+  },
+  "queue_drain": {
+   "10": {
+    "total_ms": 460,
+    "per_item_ms": 46.0
+   },
+   "25": {
+    "total_ms": 1070,
+    "per_item_ms": 42.8
+   },
+   "50": {
+    "total_ms": 2064,
+    "per_item_ms": 41.3
+   }
+  }
+ }
+}

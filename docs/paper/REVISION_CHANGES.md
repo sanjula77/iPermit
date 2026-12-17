@@ -303,6 +303,20 @@ Caption: **Fig. 6. Open-set 1:N DET curves (gallery of 50); circles mark the 0.4
 
 ---
 
+## 12b. Step 11b. Add a "Response time" paragraph to V-D (Software Testing)
+
+**Reviewer 3:** latency figures. Add this paragraph at the end of **V-D Software Testing** (no new table, so the table numbers stay as they are). Source: `docs/evaluation/results_no_clahe/latency_results.md`.
+
+> We also measured the response time of the roadside face search and of offline synchronization. The backend ran on a laptop with 8 CPU threads and no GPU, with PostgreSQL, and requests were sent by an in-process client, so network time is not included. For the face search, 100 requests were timed with galleries of 10, 50 and 100 enrolled drivers, using public LFW photos. The median end-to-end time was between 408 and 504 ms, of which 377 to 426 ms was face detection and embedding; the FAISS lookup took 2 ms or less. A 4032×3024 photo gave a median of 522 ms, and the 95th percentile was about 0.9 to 1.1 s. An exact FAISS search over random vectors took 17 ms for 100,000 templates and 121 ms for 1,000,000, so inference dominates until the gallery is very large. For offline synchronization, storing a new violation (violation, fine, points and badge update in one transaction) took a median of 44 ms on the server, and a replayed violation that was already stored took 11 ms. Sending a queue of 10, 25 and 50 violations one by one took 0.46, 1.07 and 2.06 s. On a real connection, each item also pays one network round trip. These measurements do not include a phone, the network, or the time to save an item in the local queue.
+
+Also change the last sentence of Section VI-A (Limitations): "We have not yet carried out a usability study, a field trial, or latency measurements on phones over a real network." becomes:
+
+> We have not yet carried out a usability study or a field trial, and the response times were measured on a laptop without a network, not on phones.
+
+- [ ] Step 11b done.
+
+---
+
 ## 13. Step 12. New subsection V-E: comparison with related systems
 
 **Reviewer 3:** state the novelty compared with [3] (our earlier paper) and ISO/IEC 18013-5, with a comparison table.

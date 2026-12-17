@@ -1,6 +1,6 @@
 import { Link } from 'expo-router';
 import { useRef, useState } from 'react';
-import { ActivityIndicator, StyleSheet, TextInput } from 'react-native';
+import { ActivityIndicator, StyleSheet, type TextInputInstance } from 'react-native';
 
 import { ApiError, extractErrorMessage } from '@/api/client';
 import { AuthScreen } from '@/components/auth-screen';
@@ -52,9 +52,9 @@ function conflictingField(err: unknown): { field: 'email' | 'nic'; message: stri
 export default function RegisterScreen() {
   const { register } = useAuth();
   const theme = useTheme();
-  const nicRef = useRef<TextInput>(null);
-  const passwordRef = useRef<TextInput>(null);
-  const confirmPasswordRef = useRef<TextInput>(null);
+  const nicRef = useRef<TextInputInstance>(null);
+  const passwordRef = useRef<TextInputInstance>(null);
+  const confirmPasswordRef = useRef<TextInputInstance>(null);
   const [email, setEmail] = useState('');
   const [nic, setNic] = useState('');
   const [password, setPassword] = useState('');

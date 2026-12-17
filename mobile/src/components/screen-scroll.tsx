@@ -1,5 +1,5 @@
 import type { ReactNode, Ref } from 'react';
-import { ScrollView, StyleSheet, type ScrollViewProps } from 'react-native';
+import { ScrollView, StyleSheet, type ScrollViewInstance, type ScrollViewProps } from 'react-native';
 
 import { ThemedView } from '@/components/themed-view';
 import { MaxContentWidth, Spacing } from '@/constants/theme';
@@ -13,7 +13,7 @@ export function ScreenScroll({
   children,
   ...rest
 }: Omit<ScrollViewProps, 'style' | 'contentContainerStyle' | 'children'> & {
-  ref?: Ref<ScrollView>;
+  ref?: Ref<ScrollViewInstance>;
   gap?: number;
   children: ReactNode;
 }) {

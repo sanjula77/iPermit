@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import type { ReactElement, ReactNode, Ref } from 'react';
-import { Platform, Pressable, ScrollView, StyleSheet, View, type RefreshControlProps } from 'react-native';
+import { Platform, Pressable, ScrollView, StyleSheet, View, type RefreshControlProps, type ScrollViewInstance } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { PressableScale } from '@/components/pressable-scale';
@@ -27,7 +27,7 @@ export function HeroScreen({
   testID,
   children,
 }: {
-  ref?: Ref<ScrollView>;
+  ref?: Ref<ScrollViewInstance>;
   title?: string;
   // Shown at the right of the title and summary (e.g. a section badge).
   accessory?: ReactNode;

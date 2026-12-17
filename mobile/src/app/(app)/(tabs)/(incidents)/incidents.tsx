@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Stack, router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { Fragment, useCallback, useEffect, useRef, useState } from 'react';
-import { Alert, Platform, Pressable, RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
+import { Alert, Platform, Pressable, RefreshControl, type ScrollViewInstance, StyleSheet, View } from 'react-native';
 
 import { extractErrorMessage } from '@/api/client';
 import { clearDangerZone, confirmDangerZone, listNearbyDangerZones } from '@/api/danger-zones';
@@ -42,7 +42,7 @@ export default function IncidentsScreen() {
   // Only the newest load may write state (focus reloads and pull-to-refresh
   // can overlap).
   const latestLoad = useRef(0);
-  const scrollRef = useRef<ScrollView>(null);
+  const scrollRef = useRef<ScrollViewInstance>(null);
   // Rows with an action in flight: the server counts every Confirm call, so a
   // double tap must not send two.
   const busyIds = useRef(new Set<string>());

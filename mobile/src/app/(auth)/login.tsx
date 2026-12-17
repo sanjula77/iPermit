@@ -1,6 +1,6 @@
 import { Link } from 'expo-router';
 import { useRef, useState } from 'react';
-import { ActivityIndicator, StyleSheet, TextInput, View } from 'react-native';
+import { ActivityIndicator, StyleSheet, View, type TextInputInstance } from 'react-native';
 
 import { extractErrorMessage } from '@/api/client';
 import { AuthScreen } from '@/components/auth-screen';
@@ -16,7 +16,7 @@ import { useTheme } from '@/hooks/use-theme';
 export default function LoginScreen() {
   const { login } = useAuth();
   const theme = useTheme();
-  const passwordRef = useRef<TextInput>(null);
+  const passwordRef = useRef<TextInputInstance>(null);
   const [identifier, setIdentifier] = useState('');
   const [password, setPassword] = useState('');
   const [remember, setRemember] = useState(true);

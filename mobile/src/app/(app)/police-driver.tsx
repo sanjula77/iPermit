@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
 import { Stack, router, useLocalSearchParams } from 'expo-router';
 import { Fragment, useRef, useState } from 'react';
-import { Alert, Platform, Pressable, type ScrollView, StyleSheet, View } from 'react-native';
+import { Alert, Platform, Pressable, type ScrollViewInstance, StyleSheet, View } from 'react-native';
 
 import { extractErrorMessage } from '@/api/client';
 import { Banner } from '@/components/banner';
@@ -95,7 +95,7 @@ function DriverDetails({
   // Blocks a same-frame double submit before isSubmitting has re-rendered.
   const submittingRef = useRef(false);
   const [notice, setNotice] = useState<{ kind: 'success' | 'queued' | 'error'; text: string } | null>(null);
-  const scrollRef = useRef<ScrollView>(null);
+  const scrollRef = useRef<ScrollViewInstance>(null);
 
   const hasLicense = !!driver.license_no;
   const points = driver.points ?? 0;

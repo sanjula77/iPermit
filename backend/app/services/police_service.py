@@ -116,7 +116,9 @@ def verify_face(
     face_audit.record(
         face_audit.MATCH,
         actor_id=str(officer_id) if officer_id else None,
-        subject_id=None if requires_manual_confirmation else str(best_match.driver.id),
+        subject_id=(
+            None if requires_manual_confirmation else str(best_match.driver.driver_id)
+        ),
         detail=(
             f"candidates={len(candidates)}; "
             f"best_similarity={best_match.similarity:.3f}; "

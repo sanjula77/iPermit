@@ -1,5 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
-import { router, useNavigation } from 'expo-router';
+import { router } from 'expo-router';
 import { usePreventRemove } from 'expo-router/react-navigation';
 import { Fragment, useRef, useState } from 'react';
 import { Alert, Platform, StyleSheet, View } from 'react-native';
@@ -74,9 +74,9 @@ export default function ApplyScreen() {
   // State updates land after a re-render, so a same-frame double tap would
   // pass an isSubmitting check; the ref blocks it synchronously.
   const submittingRef = useRef(false);
-  const navigation = useNavigation();
-  // Set just before router.replace on success, so leaving then isn't blocked.
-  const submittedRef = useRef(false);
+  // Set when the user confirms discarding, or after a successful submit, so
+  // leaving the screen is no longer blocked.
+  const [allowLeave, setAllowLeave] = useState(false);
 
   const fieldError = submitError?.field ?? null;
   const photoHasError = (index: number) =>
@@ -132,26 +132,30 @@ export default function ApplyScreen() {
   const canSubmit = allFilesSelected && categories.length > 0;
 
   // Backing out would silently drop the photos and documents already added.
-  usePreventRemove(filesReadyCount > 0 || categories.length > 0, ({ data }) => {
-    // Mid-upload the request can't be cancelled, so leaving would hide its
-    // result (and a late success would still redirect); stay until it ends.
-    if (submittingRef.current) return;
-    if (submittedRef.current) {
-      navigation.dispatch(data.action);
-      return;
-    }
-    const title = 'Discard your application?';
-    const message = 'The photos and documents you added will be lost.';
-    if (Platform.OS === 'web') {
-      // react-native-web's Alert.alert is a no-op.
-      if (window.confirm(`${title}\n${message}`)) navigation.dispatch(data.action);
-      return;
-    }
-    Alert.alert(title, message, [
-      { text: 'Keep editing', style: 'cancel' },
-      { text: 'Discard', style: 'destructive', onPress: () => navigation.dispatch(data.action) },
-    ]);
-  });
+  // repeat() turns the prevention off and then continues the blocked navigation.
+  const disablePrevention = usePreventRemove(
+    !allowLeave && (filesReadyCount > 0 || categories.length > 0),
+    ({ repeat }) => {
+      // Mid-upload the request can't be cancelled, so leaving would hide its
+      // result (and a late success would still redirect); stay until it ends.
+      if (submittingRef.current) return;
+      const title = 'Discard your application?';
+      const message = 'The photos and documents you added will be lost.';
+      const discard = () => {
+        setAllowLeave(true);
+        repeat();
+      };
+      if (Platform.OS === 'web') {
+        // react-native-web's Alert.alert is a no-op.
+        if (window.confirm(`${title}\n${message}`)) discard();
+        return;
+      }
+      Alert.alert(title, message, [
+        { text: 'Keep editing', style: 'cancel' },
+        { text: 'Discard', style: 'destructive', onPress: discard },
+      ]);
+    },
+  );
 
   async function handleSubmit() {
     const { nic_document, medical_cert, birth_cert } = documents;
@@ -169,8 +173,9 @@ export default function ApplyScreen() {
         birthCert: birth_cert,
         categories,
       });
-      submittedRef.current = true;
-      router.replace('/(app)/(tabs)/(home)');
+      setAllowLeave(true);
+      disablePrevention();
+      router.replace({ pathname: '/(app)/(tabs)/(home)', params: { applied: '1' } });
     } catch (err) {
       setSubmitError(toSubmitError(err));
     } finally {

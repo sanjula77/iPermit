@@ -1,5 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
-import { Stack, router } from 'expo-router';
+import { Stack, router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
 import { Pressable, RefreshControl, StyleSheet, View } from 'react-native';
 
@@ -9,6 +9,7 @@ import { listApplications } from '@/api/applications';
 import { ApiError, extractErrorMessage } from '@/api/client';
 import { getMyLicense } from '@/api/licenses';
 import { getMyNotifications } from '@/api/notifications';
+import { Banner } from '@/components/banner';
 import { BehaviourCard } from '@/components/behaviour-card';
 import { Button } from '@/components/button';
 import { Card } from '@/components/card';
@@ -142,11 +143,22 @@ function DriverHomeScreen() {
     [loadApplications, loadLicense, loadBadge, loadBehaviour, loadRecent],
   );
 
+  // Reload whenever Home regains focus, not just on mount: it stays mounted
+  // underneath the Apply screen, so a just-submitted application would
+  // otherwise not show up (and "Apply for License" would still be offered).
+  useFocusEffect(
+    useCallback(() => {
+      loadAll();
+    }, [loadAll]),
+  );
+
+  // Apply redirects here with ?applied=1 so the submission is confirmed.
+  const { applied } = useLocalSearchParams<{ applied?: string }>();
   useEffect(() => {
-    // Fetch-on-mount, not a state sync.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    loadAll();
-  }, [loadAll]);
+    if (!applied) return;
+    const timer = setTimeout(() => router.setParams({ applied: undefined }), 8000);
+    return () => clearTimeout(timer);
+  }, [applied]);
 
   async function handleRefresh() {
     setRefreshing(true);
@@ -166,6 +178,14 @@ function DriverHomeScreen() {
           <RefreshControl refreshing={refreshing} onRefresh={handleRefresh} colors={[theme.brand]} tintColor={theme.onBrand} />
         }
       >
+        {applied ? (
+          <Banner
+            tone="success"
+            testID="application-submitted"
+            title="Application submitted"
+            text="We'll notify you as soon as an officer reviews your documents."
+          />
+        ) : null}
         <DriverHomeContent
           license={license}
           nic={user?.nic}
